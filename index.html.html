@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Hafiz Muneeb Malik</title>
+  <style>
+    :root{
+      --pink:#ffd6e8;
+      --deep-pink:#ff98c8;
+      --gold:#E6B76A;
+      --bg1:linear-gradient(135deg,#fff0f6 0%, #ffeef8 40%, #fff7ef 100%);
+      font-family:'Segoe UI', Roboto, system-ui;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--bg1);color:#3b2240;display:flex;align-items:center;justify-content:center;padding:20px}
+
+    .card{width:100%;max-width:960px;background:rgba(255,255,255,0.6);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(200,100,160,0.15);position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+
+    h1{font-size:36px;color:#7a2b59;text-align:center;text-shadow:0 4px 10px rgba(230,183,106,0.25)}
+    .message{text-align:center;margin:20px auto;max-width:700px;font-size:18px;line-height:1.6;color:#42273d}
+    .reveal-btn,.gift-btn{display:inline-block;margin:10px auto;padding:12px 24px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--deep-pink),#ffc0de);color:#3b2240;font-weight:600;cursor:pointer;transition:transform .2s ease;box-shadow:0 6px 16px rgba(255,150,200,0.2)}
+    .reveal-btn:active,.gift-btn:active{transform:translateY(2px)}
+    .final-message,.gift-section{display:none;margin:20px auto;max-width:720px;background:rgba(255,255,255,0.7);padding:16px 20px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+
+    .photo-frame{width:240px;height:240px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid rgba(230,183,106,0.4);box-shadow:0 10px 24px rgba(255,192,220,0.3)}
+    .photo{width:100%;height:100%;object-fit:cover}
+
+    .from{text-align:center;margin-top:10px;font-size:15px;color:#6b3f56}
+
+    .hearts svg{position:absolute;width:28px;height:28px;fill:#ff99cc;opacity:0.8;animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.1)}100%{transform:translateY(0) scale(1)}}
+
+    @media(max-width:600px){h1{font-size:26px}.message{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Happy Birthday, Hafiz Muneeb Malik 🎉</h1>
+
+   
+    <div class="photo-frame">
+      <img src="./image.enc" alt="Photo of Hafiz Munib Malik" class="photo" />
+    
+    </div>
+
+    <p class="message">
+      Jab tum muskuraate ho to duniya roshan ho jaati hai. Tumhari har khushi mere liye dua hai —
+      aaj ke din Allah tumhe har khushi aur aman se nawaze. Tum hamesha isi tarah khush raho aur
+      tumhari zindagi pyaar aur barkat se bhari rahe.
+    </p>
+
+    <button class="reveal-btn" id="revealBtn">Tap to reveal message 💌</button>
+    <div class="final-message" id="finalMsg">
+      <p>
+        <strong>Surprise:</strong> Har pal tum mere liye qeemti ho.
+       Tumhari Muskrahat Meri Chahat hai — with love,
+        <em>your Doctor Sahiba 💕</em>
+      </p>
+
+      <button class="gift-btn" id="giftBtn">Secret Gift 🌹</button>
+      <div class="gift-section" id="giftSection">
+        
+        <img src="https://tse4.mm.bing.net/th/id/OIP.jIfdw8FksWjQkEiX3HvWWgHaIV?pid=Api&P=0&h=220" alt="Rose Gift" style="width:120px;display:block;margin:0 auto 10px;border-radius:12px;box-shadow:0 6px 12px rgba(255,150,200,0.25)" />
+       
+
+        <p style="text-align:center;font-size:18px;line-height:1.6;color:#42273d;font-style:italic;">
+          Tum meri duaon ka woh hissa ho,<br>
+          jise maangte waqt alfaz kam pad jaate hain...<br>
+          Tum meri muskurahat ka sabab ho,<br>
+          jise soch kar dil ko taskeen milti hai  💕
+        </p>
+      </div>
+    </div>
+
+    <div class="from">With love,Your Doctor Sahiba 💖 | Birthday: 17 November</div>
+
+    <div class="hearts" id="hearts"></div>
+  </div>
+
+  <script>
+  
+    const heartsContainer=document.getElementById('hearts');
+    for(let i=0;i<10;i++){
+      const h=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      h.setAttribute('viewBox','0 0 32 29.6');
+      h.innerHTML='<path d="M23.6,0c-2.9,0-5.6,1.5-7.6,3.9C13.9,1.5,11.2,0,8.4,0C3.8,0,0,3.8,0,8.4 c0,9.6,16,21.2,16,21.2s16-11.6,16-21.2C32,3.8,28.2,0,23.6,0z"/>';
+      h.style.left=Math.random()*100+'%';
+      h.style.top=Math.random()*100+'%';
+      h.style.animationDelay=Math.random()*4+'s';
+      heartsContainer.appendChild(h);
+    }
+
+    const revealBtn=document.getElementById('revealBtn');
+    const finalMsg=document.getElementById('finalMsg');
+    const giftBtn=document.getElementById('giftBtn');
+    const giftSection=document.getElementById('giftSection');
+
+    revealBtn.addEventListener('click',()=>{
+      finalMsg.style.display=finalMsg.style.display==='block'?'none':'block';
+      revealBtn.textContent=finalMsg.style.display==='block'?'Hide message ✨':'Tap to reveal message 💌';
+    });
+
+    giftBtn.addEventListener('click',()=>{
+      giftSection.style.display=giftSection.style.display==='block'?'none':'block';
+    });
+  </script>
+</body>
+</html>
